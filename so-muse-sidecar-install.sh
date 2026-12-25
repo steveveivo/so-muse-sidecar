@@ -39,12 +39,10 @@ git clone --depth 1 "$REPO" "$INSTALL_DIR/repo" 2>/dev/null || {
   exit 1
 }
 cd "$INSTALL_DIR/repo"
-# 建包软链 (目录连字符 → -m 方式 import 必需)
-[ -e tools/muse_bridge ] || ln -s tools/muse-bridge tools/muse_bridge
-# musegadget 顶层软链
-[ -e tools/musegadget ] || ln -s tools/muse-bridge/musegadget tools/musegadget 2>/dev/null || true
-BRIDGE_DIR="$INSTALL_DIR/repo/tools"
-echo "  ✓ 桥源码 -> $BRIDGE_DIR"
+# 独立仓布局: muse_bridge/ (19 个闭环 .py, 已含 __init__.py 可直接 import) + musegadget/ (Meta官方包)
+# 跑起来 = python3 -m muse_bridge.shareopen_muse_bridge (cwd = repo/, muse_bridge 包 + musegadget 包都在根)
+BRIDGE_DIR="$INSTALL_DIR/repo"
+echo "  ✓ 桥源码 -> $BRIDGE_DIR (muse_bridge/ 包 + musegadget/ 包)"
 
 echo "[4/4] 写 env 文件 (0600, token 不外泄) + systemd 服务"
 ENV_FILE="$INSTALL_DIR/env"
