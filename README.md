@@ -35,10 +35,12 @@
 
 ## 这个仓里有什么（最小可跑集，0 密钥）
 
-- `muse_bridge/` — 桥本体 Python 包（19 个闭环 `.py`：`shareopen_muse_bridge.py` 入口 + `muse_client`/`muse_web`/`runtime`/`config`/`bridge`/`dual_client`/`ilink_client`/`mcp_*`/`device_tools` 等）
-- `musegadget/` — Meta 官方 SDK 包（随包带，非自研）
-- `requirements.txt` — pip 依赖
-- `so-muse-sidecar-install.sh` — 一键安装（装依赖 + 写 0600 env + 起 systemd）
+clone 下来顶层布局：
+
+- `muse_bridge/` — 桥本体 Python 包（19 个闭环 `.py`：`shareopen_muse_bridge.py` 入口 + `muse_client`/`muse_web`/`runtime`/`config`/`bridge`/`dual_client`/`ilink_client`/`mcp_*`/`device_tools` 等；含 `__init__.py`，包内 `from .` 相对导入，`python -m muse_bridge.shareopen_muse_bridge` 直接跑）
+- `musegadget/` — Meta 官方 SDK 包（随包带，非自研；`muse_client`/`muse_web` 顶层 `import musegadget`）
+- `requirements.txt` — pip 依赖（httpx + cryptography）
+- `so-muse-sidecar-install.sh` — 一键安装（pip 装依赖 + 写 0600 env + 起 systemd 常驻）
 
 ## 喂给你的 Muse 一句话（让它自部署）
 
