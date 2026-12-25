@@ -1,0 +1,17 @@
+# tools/muse-bridge Python 运行时依赖 (A档 server 常驻 Muse 桥 worker 用)。
+# 本地测试 + 生产部署都要装齐。musegadget (Meta 官方) 已随本目录提供, 不在此列。
+#
+# 安装: pip3 install -r tools/muse-bridge/requirements.txt
+#
+# 版本对齐 cdle/wechat-muse-bridge pyproject.toml (v0.5.1) 的 constraints:
+cryptography>=42,<45
+httpx>=0.27,<0.29
+Pillow>=10,<12
+qrcode>=7.4,<9
+uniseg>=0.8,<0.11
+pypdf>=5,<7
+python-docx>=1.1,<2
+openpyxl>=3.1,<4
+python-pptx>=1.0,<2
+graiax-silkcoder>=0.3.6,<1
+websockets>=15,<16
