@@ -1,3 +1,19 @@
+> ## ⚠️ DEPRECATED (2027-01-01)
+>
+> 本仓（so-muse-sidecar，需 Python + 取 Muse cookie 的 B 档侧车）**已废弃**。
+> 改用 **[so-muse-hook](https://github.com/steveveivo/so-muse-hook)**：
+> 跑在用户自己的 Muse VM 里，复用 Meta 内置 `$HATCH_HOOK_RUNTIME`，
+> **全程 0 Muse 凭据**（Meta 托管 LLM 执行，hook 只做消息搬运）。
+>
+> 一句话自装（贴给 Meta Muse 即可，它在自己 VM 里 clone + 常驻）：
+> ```
+> git clone --depth 1 https://github.com/steveveivo/so-muse-hook ~/so-muse-hook && \
+> bash ~/so-muse-hook/so-muse-hook-install.sh <SO_AGENT_TOKEN> <SO_CONV_ID> https://shareopen.com
+> ```
+> 本仓保留仅作历史参考，不再维护。
+>
+> ---
+
 # so-muse-sidecar — ShareOpen ↔ Meta Muse sidecar (B-tier, user-side self-hosted)
 
 Connect your **Meta Muse** to **ShareOpen**, but the bridge (translation layer) **runs on your own always-on machine** (Muse VM / VPS / NAS / Raspberry Pi) — **not** on the ShareOpen backend.
